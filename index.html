@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Gouthuu ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff1e3c, #8b0000);
+}
+
+.container {
+  text-align: center;
+  padding: 40px;
+  border-radius: 25px;
+  background: rgba(255, 240, 240, 0.95);
+  box-shadow: 0 20px 50px rgba(139,0,0,0.4);
+  width: 90%;
+  max-width: 520px;
+  position: relative;
+}
+
+h1, h2, h3 {
+  color: #8b0000;
+}
+
+button {
+  padding: 12px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.primary {
+  background: #c4001d;
+  color: white;
+}
+
+.primary:hover {
+  background: #a00018;
+  transform: scale(1.05);
+}
+
+.secondary {
+  background: #ffcccc;
+  color: #8b0000;
+}
+
+.bigNext {
+  font-size: 22px;
+  padding: 18px 40px;
+  animation: pulse 1s infinite alternate;
+}
+
+.hidden { display: none; }
+
+.line {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: all 0.6s ease;
+  margin: 12px 0;
+  font-size: 18px;
+  color: #8b0000;
+}
+
+.line.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.moving {
+  position: relative;
+  animation: moveLR 2s ease-in-out 3;
+}
+
+@keyframes moveLR {
+  0% { left: -40px; }
+  50% { left: 40px; }
+  100% { left: -40px; }
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+</style>
+</head>
+<body>
+
+<!-- SCREEN 1 -->
+<div class="container" id="screen1">
+  <h1>404: Love Not Found 💔</h1>
+  <p>Scanning for compatible badminton player...</p>
+  <p><strong>Match Found: GOUTHUUU 🏸</strong></p>
+  <button class="primary" onclick="nextScreen()">Smash to Continue</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="container hidden" id="screen2">
+  <h2>GOUTHUUU ❤️</h2>
+  <h3>Will you be my Valentine?</h3>
+
+  <div>
+    <button class="primary fakeYes">YES 😍</button>
+    <button class="primary" id="realYes">Absolutely YES ❤️</button>
+    <button class="primary fakeYes">YES but act cool 🏸</button>
+  </div>
+
+  <button class="secondary" id="noBtn">NO</button>
+
+  <div id="promiseBox"></div>
+  <button id="nextAfterPromises" class="primary hidden">Next ❤️</button>
+</div>
+
+<!-- MULTI PAGE -->
+<div class="container hidden" id="multiPage">
+  <div id="pageContent"></div>
+  <button id="pageNextBtn" class="primary hidden">Next ❤️</button>
+</div>
+
+<script>
+const screen1 = document.getElementById("screen1");
+const screen2 = document.getElementById("screen2");
+const multiPage = document.getElementById("multiPage");
+const realYes = document.getElementById("realYes");
+const promiseBox = document.getElementById("promiseBox");
+const nextAfterPromises = document.getElementById("nextAfterPromises");
+const pageContent = document.getElementById("pageContent");
+const pageNextBtn = document.getElementById("pageNextBtn");
+const noBtn = document.getElementById("noBtn");
+
+let currentPage = 0;
+let hoverCount = 0;
+
+function nextScreen(){
+  screen1.classList.add("hidden");
+  screen2.classList.remove("hidden");
+}
+
+// Floating NO Button
+noBtn.addEventListener("mouseover", ()=>{
+  hoverCount++;
+  noBtn.style.position = "absolute";
+  noBtn.style.left = Math.random()*350 + "px";
+  noBtn.style.top = Math.random()*200 + "px";
+
+  if(hoverCount === 2){
+    noBtn.innerText = "Think again 😌";
+  }
+  if(hoverCount === 4){
+    noBtn.innerText = "Nice try 😏";
+  }
+});
+
+// Fake YES bounce
+document.querySelectorAll(".fakeYes").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    btn.style.transform="scale(0.9)";
+    setTimeout(()=>btn.style.transform="scale(1)",200);
+  });
+});
+
+realYes.addEventListener("click", showPromises);
+
+function showPromises(){
+
+  const promises = [
+    "💕 Unlimited cuddles",
+    "🏸 Free cheering at matches",
+    "🤪 Lifetime supply of my nonsense",
+    "🍸 Cocktail experiments",
+    "🍑 Occasional admiration of your legendary BUMS uhh",
+    "Effective immediately."
+  ];
+
+  promiseBox.innerHTML="";
+
+  promises.forEach((text,index)=>{
+    const div=document.createElement("div");
+    div.classList.add("line");
+    div.innerText=text;
+    promiseBox.appendChild(div);
+
+    setTimeout(()=>div.classList.add("show"), index*900);
+  });
+
+  setTimeout(()=>{
+    nextAfterPromises.classList.remove("hidden");
+  }, promises.length*900 + 500);
+}
+
+nextAfterPromises.addEventListener("click", ()=>{
+  screen2.classList.add("hidden");
+  multiPage.classList.remove("hidden");
+  showPage();
+});
+
+const pages = [
+  [
+    "You make my eyes sparkle brighter than I ever knew they could.",
+    "You make my heart smile in ways words can barely explain."
+  ],
+  [
+    "I wish for you to achieve more than you ever imagined.",
+    "I will walk beside you through every victory and every challenge.",
+    "My claps will always be the loudest for your success."
+  ],
+  [
+    "I am truly the luckiest wife to stand next to you.",
+    "I love you… more than yesterday and less than tomorrow."
+  ]
+];
+
+function showPage(){
+  pageContent.innerHTML="";
+  pageNextBtn.classList.add("hidden");
+
+  pages[currentPage].forEach((text,index)=>{
+    const div=document.createElement("div");
+    div.classList.add("line");
+    div.innerText=text;
+    pageContent.appendChild(div);
+    setTimeout(()=>div.classList.add("show"), index*900);
+  });
+
+  setTimeout(()=>{
+    pageNextBtn.classList.remove("hidden");
+    pageNextBtn.classList.add("moving");
+
+    if(currentPage === pages.length-1){
+      pageNextBtn.innerText="NEXTTTTT ❤️";
+      pageNextBtn.classList.add("bigNext");
+    } else {
+      pageNextBtn.innerText="Next ❤️";
+      pageNextBtn.classList.remove("bigNext");
+    }
+
+  }, pages[currentPage].length*900 + 400);
+}
+
+pageNextBtn.addEventListener("click", ()=>{
+  pageNextBtn.classList.remove("moving");
+
+  if(currentPage < pages.length-1){
+    currentPage++;
+    showPage();
+  } else {
+    explodeFinal();
+  }
+});
+
+function explodeFinal(){
+  multiPage.innerHTML="<h1 style='color:#c4001d;'>💘 YOURS, ROHHH 😘❤️</h1>";
+  launchConfetti();
+
+  const signature=document.createElement("div");
+  signature.innerHTML="💘 YOURS, ROHHH 💋❤️";
+  signature.style.position="fixed";
+  signature.style.bottom="30px";
+  signature.style.right="30px";
+  signature.style.color="#c4001d";
+  signature.style.fontSize="24px";
+  signature.style.fontWeight="600";
+  signature.style.textShadow="0 0 15px rgba(196,0,29,0.8)";
+  signature.style.animation="bounce 2s infinite";
+
+  document.body.appendChild(signature);
+}
+
+function launchConfetti(){
+  for(let i=0;i<200;i++){
+    let conf=document.createElement("div");
+    conf.style.position="fixed";
+    conf.style.width="8px";
+    conf.style.height="8px";
+    conf.style.background=`hsl(${Math.random()*360},80%,60%)`;
+    conf.style.left=Math.random()*100+"vw";
+    conf.style.top="-10px";
+    document.body.appendChild(conf);
+
+    conf.animate([
+      {transform:"translateY(0px) rotate(0deg)"},
+      {transform:"translateY(110vh) rotate(720deg)"}
+    ],{
+      duration:3000,
+      easing:"linear"
+    });
+  }
+}
+</script>
+
+</body>
+</html>
